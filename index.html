@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free NYC Summer 2026 · Plans Calendar</title>
+  <meta name="description" content="A calendar of free things to do in New York City, summer 2026 — concerts, theater, outdoor movies, World Cup watch parties, yoga, parades and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="kicker">Compiled May 2026 · always confirm with the venue</p>
+      <h1>Free in NYC <span>this summer</span></h1>
+      <p class="subtitle">
+        Shakespeare, salsa, opera on a lawn, World Cup watch parties and a lot of yoga —
+        every plan below is free. Tap any event for tickets, timing and a map.
+      </p>
+      <div class="header-stats">
+        <span id="stat-events">—</span> plans ·
+        <span id="stat-dates">—</span> dates · late May → Labor Day 2026
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Controls -->
+    <section class="controls" aria-label="Filters and view">
+      <div class="filter-row" id="filter-row" role="group" aria-label="Filter by category"></div>
+      <div class="control-row">
+        <div class="control-left">
+          <div class="view-toggle" role="group" aria-label="Switch view">
+            <button id="view-calendar" class="view-btn is-active" type="button">Calendar</button>
+            <button id="view-list" class="view-btn" type="button">List</button>
+          </div>
+          <button id="stars-toggle" class="stars-toggle" type="button">☆ My Stars</button>
+        </div>
+        <div class="month-nav">
+          <button id="prev-month" class="nav-btn" type="button" aria-label="Previous month">‹</button>
+          <span id="month-label" class="month-label">—</span>
+          <button id="next-month" class="nav-btn" type="button" aria-label="Next month">›</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="stars-banner" class="stars-banner hidden"></div>
+
+    <!-- Calendar view -->
+    <section id="calendar-view" aria-label="Event calendar">
+      <div class="weekday-row" id="weekday-row"></div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </section>
+
+    <!-- List / agenda view -->
+    <section id="list-view" class="hidden" aria-label="Event list"></section>
+
+    <!-- Runs all summer -->
+    <section class="ongoing" aria-label="Runs all summer">
+      <h2>Runs all summer · drop in anytime</h2>
+      <div class="ongoing-grid" id="ongoing-grid"></div>
+    </section>
+
+    <!-- Good to know -->
+    <section class="good-to-know">
+      <h2>Good to know</h2>
+      <ul>
+        <li><strong>Shakespeare tickets:</strong> same-day digital lottery via TodayTix / publictheater.org, an in-person standby line at the Delacorte from noon, or borough voucher pickups across the five boroughs.</li>
+        <li><strong>SummerStage &amp; BRIC</strong> free shows are walk-up, first-come, first-served — but RSVPing online helps with crowd info and updates.</li>
+        <li><strong>Bryant Park yoga &amp; fitness</strong> ask for advance registration via bryantpark.org. Free kayaking is mostly first-come.</li>
+        <li><strong>World Cup fan zones:</strong> Hudson Yards needs no registration; the five borough fan zones &amp; the Rockefeller Center Fan Village expect free registration via nynjfwc26.com — the open date was not announced as of May 2026.</li>
+        <li><strong>Weather:</strong> outdoor events can be moved or canceled. Follow venue Instagrams — @bryantparknyc, @summerstagenyc, @bricbrooklyn, @lincolncenternyc, @publictheaterny.</li>
+        <li><strong>More events:</strong> <a href="https://www.nycgovparks.org/events" target="_blank" rel="noopener">nycgovparks.org/events</a> is the canonical NYC Parks listing.</li>
+      </ul>
+      <p class="disclaimer">
+        Dates and details were compiled in May 2026 from official venue sources. Events flagged
+        <span class="tentative-pill">date to confirm</span> did not yet have officially published 2026 dates —
+        always check the venue before heading out.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built as a free, open guide to a NYC summer. Not affiliated with any venue. Verify everything before you go.</p>
+  </footer>
+
+  <!-- Event detail modal -->
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="events.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
